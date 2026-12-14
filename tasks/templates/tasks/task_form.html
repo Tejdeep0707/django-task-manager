@@ -1,0 +1,22 @@
+{% extends 'tasks/base.html' %}
+{% block title %}{{ mode }} Task | Django Task Manager{% endblock %}
+{% block content %}
+  <div class="card form-card">
+    <h2>{{ mode }} Task</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="form-grid">
+        <label>Title {{ form.title }} {{ form.title.errors }}</label>
+        <label>Priority {{ form.priority }} {{ form.priority.errors }}</label>
+        <label>Status {{ form.status }} {{ form.status.errors }}</label>
+        <label>Due Date {{ form.due_date }} {{ form.due_date.errors }}</label>
+        <label class="full">Description {{ form.description }} {{ form.description.errors }}</label>
+      </div>
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Save</button>
+        <a class="btn" href="{% url 'task_list' %}">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

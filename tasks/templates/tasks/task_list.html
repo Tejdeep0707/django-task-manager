@@ -1,0 +1,46 @@
+{% extends 'tasks/base.html' %}
+{% block title %}Tasks | Django Task Manager{% endblock %}
+{% block content %}
+  <div class="filters">
+    <a class="pill {% if status_filter == 'all' %}active{% endif %}" href="{% url 'task_list' %}?status=all">All</a>
+    <a class="pill {% if status_filter == 'pending' %}active{% endif %}" href="{% url 'task_list' %}?status=pending">Pending</a>
+    <a class="pill {% if status_filter == 'completed' %}active{% endif %}" href="{% url 'task_list' %}?status=completed">Completed</a>
+  </div>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Due Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+          <td>
+            <div class="task-title">{{ task.title }}</div>
+            {% if task.description %}<div class="muted">{{ task.description }}</div>{% endif %}
+          </td>
+          <td><span class="badge priority-{{ task.priority }}">{{ task.get_priority_display }}</span></td>
+          <td><span class="badge status-{{ task.status }}">{{ task.get_status_display }}</span></td>
+          <td>{{ task.due_date|default:"-" }}</td>
+          <td class="actions">
+            <form method="post" action="{% url 'task_toggle' task.pk %}">
+              {% csrf_token %}
+              <button class="btn small" type="submit">{% if task.status == 'pending' %}Mark Done{% else %}Mark Pending{% endif %}</button>
+            </form>
+            <a class="btn small" href="{% url 'task_update' task.pk %}">Edit</a>
+            <a class="btn small danger" href="{% url 'task_delete' task.pk %}">Delete</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="empty">No tasks found. Create one to get started.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

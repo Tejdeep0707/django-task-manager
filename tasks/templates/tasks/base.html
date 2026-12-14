@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Django Task Manager{% endblock %}</title>
+  <link rel="stylesheet" href="/static/tasks/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1><a href="{% url 'task_list' %}">Django Task Manager</a></h1>
+        <p class="subtitle">Simple CRUD app built with Django + SQLite</p>
+      </div>
+      <a class="btn primary" href="{% url 'task_create' %}">+ New Task</a>
+    </header>
+
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
